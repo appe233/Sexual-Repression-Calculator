@@ -71,16 +71,18 @@ export interface AssessmentSession {
 export interface ScaleScore {
   scaleId: string;
   rawScore: number;
+  /** 量表内归一化分数 0-1（保留字段名以兼容旧数据） */
   zScore: number;
   percentile: number;
 }
 
 // 四维度分数
 export interface DimensionScores {
-  sosReversed: number; // SOS反向分数
+  /** 四个维度均为 0-1 归一化分数，越高表示该维度指向的压抑越强 */
+  sosReversed: number; // SOS 性恐惧/回避
   sexGuilt: number; // 性内疚
   sexualShame: number; // 性羞耻
-  sisOverSes: number; // SIS相对SES优势
+  sisOverSes: number; // 抑制相对兴奋的优势（0.5 为势均力敌）
 }
 
 // SRI指数计算结果

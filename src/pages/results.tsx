@@ -434,20 +434,20 @@ export default function Results() {
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-medium">性观感反向 (SOS)</span>
                     <span className="text-sm text-muted-foreground">
-                      {sri.dimensionScores.sosReversed.toFixed(2)}
+                      {Math.round(sri.dimensionScores.sosReversed * 100)}
                     </span>
                   </div>
-                  <Progress value={Math.abs(sri.dimensionScores.sosReversed) * 20} className="h-2" />
+                  <Progress value={sri.dimensionScores.sosReversed * 100} className="h-2" />
                 </div>
                 
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-medium">性内疚 (Guilt)</span>
                     <span className="text-sm text-muted-foreground">
-                      {sri.dimensionScores.sexGuilt.toFixed(2)}
+                      {Math.round(sri.dimensionScores.sexGuilt * 100)}
                     </span>
                   </div>
-                  <Progress value={Math.abs(sri.dimensionScores.sexGuilt) * 20} className="h-2" />
+                  <Progress value={sri.dimensionScores.sexGuilt * 100} className="h-2" />
                 </div>
               </div>
               
@@ -456,20 +456,20 @@ export default function Results() {
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-medium">性羞耻 (Shame)</span>
                     <span className="text-sm text-muted-foreground">
-                      {sri.dimensionScores.sexualShame.toFixed(2)}
+                      {Math.round(sri.dimensionScores.sexualShame * 100)}
                     </span>
                   </div>
-                  <Progress value={Math.abs(sri.dimensionScores.sexualShame) * 20} className="h-2" />
+                  <Progress value={sri.dimensionScores.sexualShame * 100} className="h-2" />
                 </div>
                 
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-medium">抑制优势 (SIS/SES)</span>
                     <span className="text-sm text-muted-foreground">
-                      {sri.dimensionScores.sisOverSes.toFixed(2)}
+                      {Math.round(sri.dimensionScores.sisOverSes * 100)}
                     </span>
                   </div>
-                  <Progress value={Math.abs(sri.dimensionScores.sisOverSes) * 20} className="h-2" />
+                  <Progress value={sri.dimensionScores.sisOverSes * 100} className="h-2" />
                 </div>
               </div>
             </div>
@@ -498,8 +498,8 @@ export default function Results() {
                     </div>
                     <div className="text-right">
                       <div className="text-lg font-semibold">{score.rawScore}</div>
-                      <div className="text-xs text-muted-foreground">z: {score.zScore.toFixed(2)}</div>
-                      <div className="text-xs text-muted-foreground">第{score.percentile.toFixed(0)}百分位</div>
+                      <div className="text-xs text-muted-foreground">归一化: {Math.round(score.zScore * 100)}/100</div>
+                      
                     </div>
                   </div>
                 );
